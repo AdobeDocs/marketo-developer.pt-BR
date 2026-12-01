@@ -27,10 +27,10 @@ role_v2:
 topic_v2:
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: 5620f050ba834be3f6648650b5cc7d781ea394bf
+source-git-commit: bff6d0849a64e77586d23687e70b085d829d2557
 workflow-type: tm+mt
-source-wordcount: '371'
-ht-degree: 8%
+source-wordcount: '463'
+ht-degree: 7%
 ---
 # Tipos de campos
 
@@ -38,13 +38,13 @@ A tabela a seguir descreve os tipos de campo disponíveis no Marketo. Para obter
 
 | Tipo de campo | Descrição | Exemplo |
 | --- | --- | --- |
-| Data/hora | Usado para inserir uma data e hora. Segue o [formato W3C](https://www.w3.org/TR/NOTE-datetime) (ISO 8601). A prática recomendada é incluir o deslocamento de fuso horário. Data de conclusão mais horas e minutos: AAAA-MM-DDThh:mm:ssTZD onde TZD é &quot;+hh:mm&quot; ou &quot;-hh:mm&quot; Observação: algumas APIs de ativos retornam &quot;Z+0000&quot; como TZD para `updatedAt` e `createdAt`. | 2010-05-07T15:41:32-05:00 |
-| Email | Um campo de sequência de caracteres que aceita endereços de email | <example@example.com> |
+| Data/hora | Usado para inserir uma data e hora. Segue o [formato W3C](https://www.w3.org/TR/NOTE-datetime) (ISO 8601). A prática recomendada é incluir o deslocamento de fuso horário. Data de conclusão mais horas e minutos: `YYYY-MM-DDThh:mm:ssTZD` onde TZD é `+hh:mm` ou `-hh:mm` Observação: algumas APIs de ativos retornam &quot;Z+0000&quot; como TZD para `updatedAt` e `createdAt`. | 2010-05-07T15:41:32-05:00 |
+| Email | Um campo de sequência de caracteres que aceita endereços de email | `<example@example.com>` |
 | Flutuante | Um campo de número que contém Números Reais e pode usar uma casa decimal. | 10,4 |
 | Inteiro | Números inteiros | 10 |
 | Fórmula | Campos cujos valores são gerados pela manipulação de dados de outros campos presentes em um registro de cliente potencial. Elas não são exportadas e não podem ser usadas em Campanhas inteligentes. | Veja este [artigo](https://experienceleague.adobe.com/pt-br/docs/marketo/using/product-docs/administration/field-management/create-and-use-a-concatenated-string-formula-field) |
 | Porcentagem | Uma porcentagem expressa como um número inteiro | 30 |
-| URL | Um campo de texto que restringe a entrada para URLs, incluindo o protocolo do URL. | <http://example.com/> |
+| URL | Um campo de texto que restringe a entrada para URLs, incluindo o protocolo do URL. | `<http://example.com/>` |
 | Telefone | Número de telefone | 111-111-1111 |
 | Área de texto | Texto mais longo. | Suporta até 30.000 bytes. Os caracteres ASCII padrão usam 1 byte por caractere (permitindo até 30.000 caracteres). Caracteres Unicode podem usar até 4 bytes por caractere (reduzindo o número de caracteres permitidos para menos de 30.000 caracteres). |
 | String | Texto mais curto | Texto de até 255 caracteres |
@@ -53,3 +53,11 @@ A tabela a seguir descreve os tipos de campo disponíveis no Marketo. Para obter
 | Moeda | Um campo flutuante que representa o tipo de moeda padrão selecionado para a Assinatura do Marketo | 10,40 |
 | Data | Usado para data. Segue o formato W3C. | 2010-05-07 |
 | Referência | Um campo de string que contém uma chave para outro registro (uma chave estrangeira). | Empresa do contato |
+
+Os valores Date e DateTime devem estar entre `1000-01-01` e `9999-12-31`.
+O intervalo DateTime inclusivo é de `1000-01-01T00:00:00` até `9999-12-31T23:59:59`, após a conversão para América/Chicago. Os valores de data não são convertidos em fuso horário.
+
+Nas gravações diretas do Serviço de Objeto, os valores `Date` e `DateTime` em forma de ISO fora desse intervalo são ignorados.
+As atualizações retêm o valor existente e as criações usam o padrão.
+Outros valores malformados mantêm o manuseio existente. O envio de `null` explícito define somente esse atributo para o SQL `NULL` e não exclui o registro.
+Para gravações MktSync, valores `Date` e `DateTime` fora do intervalo são enviados como `null` explícitos.

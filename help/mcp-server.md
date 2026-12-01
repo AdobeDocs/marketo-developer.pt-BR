@@ -1,6 +1,6 @@
 ---
 title: Servidor MCP do Marketo Engage
-description: Saiba como conectar um assistente de IA ao Marketo usando o servidor MCP do Marketo Engage. Configure o Claude Desktop, o Cursor, o Código Claude ou o Código VS com suas credenciais do Marketo.
+description: Saiba como conectar um assistente de IA ao servidor MCP do Marketo Engage e configurar credenciais do cliente.
 exl-id: ab446e56-6250-4af5-b03e-162991d09a5c
 autotag-review: '2026-06-02T13:31:15.329Z'
 TQID: 'https://experienceleague.adobe.com/PJJm7yv8HmbwMB2fsnfDCXs8zprDJK5Q5z2uiiCJRZI'
@@ -34,15 +34,15 @@ role_v2:
 topic_v2:
   - id: bbbea26f-9621-49eb-9ab8-e06fb3bbce8c
     internal-label: Artificial intelligence
-source-git-commit: 1cdb28422994b772a0fa430e213facaf26817952
+source-git-commit: bb542198749449d8e6b3281e76c8624ad488141c
 workflow-type: tm+mt
-source-wordcount: '2620'
+source-wordcount: '2542'
 ht-degree: 0%
 ---
 
-# [!DNL Marketo Engage] Servidor MCP
+# [!DNL Marketo Engage] servidor MCP
 
-O Protocolo de contexto de modelo (MCP) é um padrão aberto que conecta ferramentas de IA a serviços externos. O servidor MCP [!DNL Marketo] conecta seu assistente de IA ao [!DNL Marketo]. Ele oferece suporte a operações em gerenciamento de ativos, dados de clientes potenciais e automação de campanhas. Consulte [Operações MCP com suporte](mcp-server-operations.md) para obter as exceções e os requisitos de disponibilidade.
+O Protocolo de contexto de modelo (MCP) é um padrão aberto que conecta ferramentas de IA a serviços externos. O servidor MCP [!DNL Marketo Engage] conecta seu assistente de IA ao [!DNL Marketo]. Use esta página para configurar e verificar a conexão. Para obter exemplos de descoberta de ferramenta, requisitos de disponibilidade e prompt de marketing, consulte [operações de MCP e exemplos de prompt](mcp-server-operations.md).
 
 Quando a ferramenta de IA chama o servidor MCP, o servidor usa as credenciais nessa solicitação para executar a chamada de API REST correspondente. Não é necessário instalar, implantar ou executar software do lado do servidor.
 
@@ -54,17 +54,22 @@ Para obter mais informações sobre como os dados são tratados com a IA do Mark
 >Conectar clientes ou servidores MCP a produtos Adobe é uma configuração escolhida pelo cliente, e os clientes são responsáveis por avaliar a segurança e a adequação de qualquer integração MCP. O Adobe não é responsável por problemas resultantes de configuração incorreta, uso incorreto do MCP, vulnerabilidades em implementações de terceiros ou ações não intencionais executadas por meio de fluxos de trabalho habilitados para MCP.
 >Para reduzir os riscos, a Adobe incentiva o teste de integrações em um ambiente de sandbox antes do uso produtivo e a análise e validação cuidadosas de todas as ações e respostas iniciadas pelo MCP antes de confirmar ou confiar nelas.
 
-## Noções básicas sobre MCP
+## Casos de uso
 
->Pense no MCP como uma porta USB-C para aplicativos de IA. O USB-C fornece uma maneira padronizada para conectar seus dispositivos a vários periféricos e acessórios, e o MCP fornece uma maneira padronizada para conectar modelos de IA a fontes de dados e ferramentas. — [Protocolo de Contexto de Modelo](https://modelcontextprotocol.io/docs/getting-started/intro){target="_blank"}
+Para encontrar um prompt para sua função, consulte [Exemplos de prompt por persona](mcp-server-operations.md#prompt-examples).
 
-O MCP permite que uma ferramenta de IA se conecte a vários serviços externos simultaneamente. Por exemplo, um assistente de IA pode:
+O servidor fornece acesso a dados e operações do [!DNL Marketo]. O assistente de IA usa os dados retornados para analisar resultados ou coordenar um fluxo de trabalho. São exemplos:
 
-* Conectar-se a um processador de texto para geração de documentos assistidos por IA
-* Conecte-se a ferramentas de animação, como o Blender, para criar visualizações
-* Conecte-se ao Adobe After Effects para edição de vídeo
+| Função | Meta | Exemplo de fluxo de trabalho |
+| ---- | ---- | ---------------- |
+| Usuário de marketing | Entender a instância | Inspecionar programas, pastas, canais e atividades gravadas de um cliente potencial. |
+| Usuário de marketing | Analisar desempenho | Comparar o engajamento por email em uma janela de relatório definida e preparar um relatório baixável. |
+| Usuário de marketing | Preparar ativos de marketing | Crie um programa, um público ou prepare um formulário de registro para revisão. |
+| Administrador | Controlar ativos compartilhados | Revise tags de programa, cópias de programa regionais e Smart Lists usadas por várias campanhas antes de alterá-las. |
+| Desenvolvedor | Atualizar configuração da campanha | Inspecione as regras da Smart List ou as configurações do fluxo de campanha e aplique uma alteração aprovada. |
+| Administrador ou desenvolvedor | Combinar dados entre sistemas | Compare a atividade de marketing com os resultados do CRM ou prepare um resumo de clientes potenciais para um destino [!DNL Slack] aprovado. |
 
-Qualquer aplicativo pode implementar o MCP para expor dados e ações a ferramentas de IA.
+O acesso ao CRM, as mensagens de [!DNL Slack] e a geração de arquivos exigem ferramentas e permissões separadas no assistente de IA. Eles não são recursos fornecidos pelo servidor MCP [!DNL Marketo]. Descubra as ferramentas disponíveis antes de tentar um fluxo de trabalho e revise as alterações e os destinos de compartilhamento de dados antes de aprová-los.
 
 ## O que o MCP [!DNL Marketo Engage] faz ou não faz
 
@@ -86,12 +91,14 @@ Compreender o escopo do MCP ajuda a definir expectativas antes de conectar sua f
 * Armazenar ou reter credenciais, dados de solicitação ou estado de sessão entre solicitações
 * Exigir a instalação, implantação ou gerenciamento de qualquer software do lado do servidor
 
-O MCP pode transmitir dados, incluindo campos potencialmente confidenciais, dependendo do uso da API, mas os dados B2B envolvem dados de negócios do cliente e não envolvem dados PII.
+As solicitações e respostas do MCP podem incluir dados de nível de lead e informações pessoais. Solicite somente os campos necessários para a sua tarefa e siga as políticas da organização antes de exportar dados ou compartilhá-los com outro serviço.
 
 ## Pré-requisitos
 
 * Uma instância [!DNL Marketo] com acesso à API REST habilitado
+* Acesso ao MCP ativado para sua ID de conta da Munchkin
 * Acesso de administrador para criar credenciais de API no [!DNL Marketo] LaunchPoint
+* Um cliente de IA compatível com MCP que oferece suporte a cabeçalhos HTTP e de solicitações personalizadas, ou a ponte Claude Desktop descrita abaixo
 * Acesso de rede à URL do servidor MCP: `https://marketo-mcp.adobe.io/mcp`
 
 ## Obter credenciais do Marketo
@@ -178,7 +185,7 @@ Adicione a entrada `marketo` em `mcpServers` em `~/.cursor/mcp.json` para sua co
 }
 ```
 
-Abra **[!UICONTROL Personalizar]** no Cursor e confirme se o servidor está ligado. Para obter mais informações, consulte [Configuração do MCP do cursor](https://cursor.com/docs/context/mcp){target="_blank"}.
+Confirme se o servidor está ligado nas configurações de MCP do cliente. Para obter mais informações, consulte [Configuração do MCP do cursor](https://cursor.com/docs/context/mcp){target="_blank"}.
 
 >[!TAB CLI do código Claude]
 
@@ -195,6 +202,8 @@ claude mcp add --transport http marketo \
 ```
 
 O comando adiciona o servidor para o projeto atual e sua conta de usuário. Para disponibilizá-lo em projetos, adicione `--scope user`. No Código Claude, execute `/mcp` para verificar a conexão. Para obter mais informações, consulte [configuração do MCP do Claude Code](https://code.claude.com/docs/en/mcp){target="_blank"}.
+
+O comando armazena os valores de cabeçalho fornecidos na configuração do cliente.
 
 >[!TAB OpenAI Codex]
 
@@ -246,6 +255,8 @@ gemini mcp add --transport http -s user marketo https://marketo-mcp.adobe.io/mcp
   -H "X-Marketo-Munchkin-Id: $MARKETO_MUNCHKIN_ID"
 ```
 
+Os valores do cabeçalho salvo são credenciais, não referências de variáveis de ambiente. Proteja o arquivo de configuração e não o confirme no controle de versão.
+
 Reinicie a sessão e execute `/mcp` para verificar a conexão. Para obter mais informações, consulte [Configuração de MCP Gemini CLI](https://geminicli.com/docs/tools/mcp-server/){target="_blank"}.
 
 >[!TAB Código VS com GitHub Copilot]
@@ -260,6 +271,7 @@ Use a configuração portátil do Copilot para as versões mais recentes do cód
     "marketo": {
       "type": "http",
       "url": "https://marketo-mcp.adobe.io/mcp",
+      "tools": ["*"],
       "headers": {
         "X-Marketo-Client-Id": "${MARKETO_CLIENT_ID}",
         "X-Marketo-Client-Secret": "${MARKETO_CLIENT_SECRET}",
@@ -272,15 +284,15 @@ Use a configuração portátil do Copilot para as versões mais recentes do cód
 
 Defina as três variáveis de ambiente no ambiente que executa o código VS ou no host remoto que se conecta ao servidor. Inicie uma nova sessão do Copilot e revise todos os prompts de confiança do servidor.
 
-Para usar a configuração guiada, execute **[!UICONTROL MCP: Adicionar Servidor]**, selecione **[!UICONTROL HTTP (HTTP ou Eventos Enviados pelo Servidor)]**, insira a URL do servidor e escolha **[!UICONTROL Global]** > **[!UICONTROL Copilot Global]**. Em seguida, adicione os cabeçalhos à configuração salva.
+Para usar a configuração guiada, selecione o harness do Copilot na sessão de chat, execute o **[!UICONTROL Chat: Abra as Personalizações]** e selecione **[!UICONTROL Servidores MCP]** > **[!UICONTROL Adicionar Servidor]**. Insira a URL do servidor e escolha **[!UICONTROL Global]** > **[!UICONTROL Copilot Global]**. Em seguida, adicione os cabeçalhos à configuração salva.
 
-As versões anteriores também oferecem suporte a **[!UICONTROL MCP: Abrir Configuração de Usuário]** ou `.vscode/mcp.json`. Esses arquivos usam a sintaxe `servers` em vez de `mcpServers` e `${env:MARKETO_CLIENT_ID}` para variáveis de ambiente. Não misture os dois formatos. Para obter mais informações, consulte [Configuração de MCP do VS Code](https://code.visualstudio.com/docs/agents/reference/mcp-configuration){target="_blank"}.
+A configuração nativa do Copilot usa referências `mcpServers` e `${MARKETO_CLIENT_ID}`. Arquivos gerenciados pelo editor, como `.vscode/mcp.json`, usam o formato `servers` separado e as referências `${env:MARKETO_CLIENT_ID}`. O Copilot harness não lê esses arquivos diretamente; somente as definições elegíveis podem ser encaminhadas. Não misture os dois formatos. Para obter mais informações, consulte [Configuração de MCP do VS Code](https://code.visualstudio.com/docs/agents/reference/mcp-configuration){target="_blank"}.
 
 >[!TAB Copilot Studio]
 
 ### Copilot Studio
 
-Ative a orquestração gerativa para seu agente antes de adicionar ferramentas MCP. Use um conector personalizado para definir todos os três cabeçalhos [!DNL Marketo] necessários.
+Ative a orquestração gerativa para seu agente antes de adicionar ferramentas MCP. Use um conector personalizado para definir todos os três cabeçalhos [!DNL Marketo] necessários. O cabeçalho de chave de API única do assistente de integração de MCP não fornece todos os três valores.
 
 Na página **[!UICONTROL Ferramentas]** do seu agente, selecione **[!UICONTROL Adicionar uma ferramenta]** > **[!UICONTROL Nova ferramenta]** > **[!UICONTROL Conector personalizado]**. No Power Apps, crie um conector personalizado e use o **[!UICONTROL editor do Swagger]** para inserir a seguinte definição:
 
@@ -372,78 +384,11 @@ Se a ferramenta aceitar uma configuração JSON, comece com os exemplos de [Curs
 
 Após a conexão, peça ao seu assistente de IA para usar o servidor MCP [!DNL Marketo] para listar os canais disponíveis sem alterar os dados. Inspecione a chamada de ferramenta e sua resposta para confirmar se a solicitação usa o servidor desejado e retorna os dados sem um erro de conexão ou autenticação.
 
-## Operações disponíveis
+## Operações disponíveis {#available-operations}
 
-Depois de conectado, você pode solicitar que o assistente de IA execute operações nas seguintes categorias. Para obter as exceções e os requisitos de disponibilidade, consulte [Operações MCP suportadas](mcp-server-operations.md).
+Use o assistente conectado para descobrir as ferramentas atuais, em vez de depender de uma lista de comandos fixa. Consulte [Descobrir operações disponíveis](mcp-server-operations.md#supported-operations) para obter prompts de descoberta e restrições de credenciais de cliente.
 
-### Formulários
-
-Procurar, criar, clonar e aprovar formulários. Adicione ou remova campos, configure regras de visibilidade de campo e identifique onde os formulários são incorporados.
-
-Exemplo de prompts:
-
-* &quot;Mostrar todos os formulários aprovados&quot;
-* &quot;Clonar o formulário Fale conosco na pasta Q2 Campaign&quot;
-* &quot;Adicionar um campo Empresa ao formulário de Solicitação de demonstração&quot;
-
-### Campanhas inteligentes
-
-Crie campanhas inteligentes, configure filtros de lista inteligente, adicione etapas de fluxo e ative ou desative campanhas.
-
-Exemplo de prompts:
-
-* &quot;Quais campanhas inteligentes estão ativas no momento?&quot;
-* &quot;Criar uma nova campanha inteligente chamada Atualização de Pontuação de Cliente Potencial na pasta Operações&quot;
-* &quot;Mostrar as etapas de fluxo na campanha de email de boas-vindas&quot;
-
-### Clientes potenciais e listas
-
-Localizar clientes potenciais por endereço de email, criar registros de clientes potenciais e gerenciar associação estática de listas.
-
-Exemplo de prompts:
-
-* &quot;Encontre o cliente em potencial com e-mail jane@example.com&quot;
-* &quot;Adicionar ID de lead 12345 à lista Q2 MQL&quot;
-* &quot;Criar uma nova lista estática chamada Participantes do Evento de Verão&quot;
-
-### Programas
-
-Crie, clone e marque programas. Procure programas por tipo, canal ou intervalo de datas.
-
-Exemplo de prompts:
-
-* &quot;Clonar o programa Q4 Webinar na pasta Eventos 2026&quot;
-* &quot;Crie um novo programa de email chamado Vendas de Verão na pasta Campanhas&quot;
-* &quot;Mostrar todos os programas marcados como Webinar&quot;
-
-### Emails e trechos
-
-Navegue por emails, crie emails de modelos, atualize seções de conteúdo e gerencie trechos reutilizáveis.
-
-Exemplo de prompts:
-
-* &quot;Mostrar todos os rascunhos de email&quot;
-* &quot;Atualizar a seção de cabeçalho do email de boas-vindas&quot;
-* &quot;Quais ativos usam o trecho promocional de feriado?&quot;
-
-### Estrutura da instância
-
-Para entender sua configuração do [!DNL Marketo], navegue por pastas, canais, tipos de tags e tipos de atividades.
-
-Exemplo de prompts:
-
-* &quot;Listar todas as pastas no Marketo&quot;
-* &quot;Mostrar todos os canais disponíveis&quot;
-* &quot;Quais tipos de tag são configurados?&quot;
-
-### Operações em massa
-
-Exportar dados de clientes potenciais em massa e verificar o status do trabalho de importação ou exportação.
-
-Exemplo de prompts:
-
-* &quot;Criar uma exportação em massa de clientes potenciais criados nos últimos 30 dias&quot;
-* &quot;Verificar o status do trabalho de exportação xx&quot;
+Para exemplos orientados a tarefas que abrangem programas, campanhas, públicos, formulários e relatórios, consulte [Exemplos de prompts](mcp-server-operations.md#prompt-examples).
 
 ## Solução de problemas
 
@@ -462,11 +407,11 @@ Exemplo de prompts:
 >
 >Use um usuário da API dedicado no [!DNL Marketo] com apenas as permissões necessárias para seu trabalho. Não reutilize credenciais de administrador para acessar a API.
 
-* **Credenciais por solicitação.** A ID do cliente, o Segredo do cliente, a ID do Munchkin e o endpoint da API REST são transmitidos em cabeçalhos HTTP com cada solicitação. O servidor não os armazena ou armazena em cache.
+* **Credenciais por solicitação.** A ID do cliente, o segredo do cliente e a Munchkin ID são transmitidos em cabeçalhos HTTP com cada solicitação. O servidor não mantém as credenciais do cliente.
 * **Isolamento de vários locatários.** Cada solicitação usa seu próprio conjunto de credenciais. Seus dados não fazem interseção com a sessão de nenhum outro usuário.
 * **incluo na lista de permissões de Munchkin ID.** O servidor só aceita solicitações para [!DNL Marketo] instâncias aprovadas. As solicitações que usam uma Munchkin ID não autorizada são rejeitadas com um erro 403.
 * **Limites de taxa de API.** O servidor MCP herda os limites de taxa da API da sua instância [!DNL Marketo]. Use um usuário de API dedicado para rastrear e gerenciar o consumo de cotas.
-* **Manter credenciais fora do controle de versão.** Use a interpolação de variável de ambiente (`${MARKETO_CLIENT_SECRET}`) se a ferramenta de IA permitir, de modo que as credenciais não sejam armazenadas em texto sem formatação nos arquivos do repositório.
+* **Manter credenciais fora do controle de versão.** Use o tratamento secreto suportado pelo cliente ou a sintaxe da variável de ambiente. A sintaxe difere por cliente, e a expansão do shell em um comando de configuração ainda pode salvar credenciais literais em um arquivo de configuração. Proteger arquivos de configuração pessoais e arquivos de repositório.
 
 ## Governança e retenção de dados
 
