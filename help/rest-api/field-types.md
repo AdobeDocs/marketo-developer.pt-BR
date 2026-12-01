@@ -27,14 +27,14 @@ role_v2:
 topic_v2:
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: 5620f050ba834be3f6648650b5cc7d781ea394bf
+source-git-commit: 8987917abd2a56b0a10101667a69c195f813c6e5
 workflow-type: tm+mt
-source-wordcount: '371'
-ht-degree: 8%
+source-wordcount: '473'
+ht-degree: 6%
 ---
 # Tipos de campos
 
-A tabela a seguir descreve os tipos de campo disponíveis no Marketo. Para obter mais informações, consulte o [glossário de tipo de campo personalizado](https://experienceleague.adobe.com/pt-br/docs/marketo/using/product-docs/administration/field-management/custom-field-type-glossary) e o [Limites de campo do Marketo por tipo de campo](https://nation.marketo.com/t5/knowledgebase/marketo-field-limits-by-field-type/ta-p/251613).
+A tabela a seguir descreve os tipos de campo disponíveis no Marketo. Para obter mais informações, consulte o [glossário de tipo de campo personalizado](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/administration/field-management/custom-field-type-glossary) e o [Limites de campo do Marketo por tipo de campo](https://nation.marketo.com/t5/knowledgebase/marketo-field-limits-by-field-type/ta-p/251613).
 
 | Tipo de campo | Descrição | Exemplo |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ A tabela a seguir descreve os tipos de campo disponíveis no Marketo. Para obter
 | Email | Um campo de sequência de caracteres que aceita endereços de email | <example@example.com> |
 | Flutuante | Um campo de número que contém Números Reais e pode usar uma casa decimal. | 10,4 |
 | Inteiro | Números inteiros | 10 |
-| Fórmula | Campos cujos valores são gerados pela manipulação de dados de outros campos presentes em um registro de cliente potencial. Elas não são exportadas e não podem ser usadas em Campanhas inteligentes. | Veja este [artigo](https://experienceleague.adobe.com/pt-br/docs/marketo/using/product-docs/administration/field-management/create-and-use-a-concatenated-string-formula-field) |
+| Fórmula | Campos cujos valores são gerados pela manipulação de dados de outros campos presentes em um registro de cliente potencial. Elas não são exportadas e não podem ser usadas em Campanhas inteligentes. | Veja este [artigo](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/administration/field-management/create-and-use-a-concatenated-string-formula-field) |
 | Porcentagem | Uma porcentagem expressa como um número inteiro | 30 |
 | URL | Um campo de texto que restringe a entrada para URLs, incluindo o protocolo do URL. | <http://example.com/> |
 | Telefone | Número de telefone | 111-111-1111 |
@@ -53,3 +53,8 @@ A tabela a seguir descreve os tipos de campo disponíveis no Marketo. Para obter
 | Moeda | Um campo flutuante que representa o tipo de moeda padrão selecionado para a Assinatura do Marketo | 10,40 |
 | Data | Usado para data. Segue o formato W3C. | 2010-05-07 |
 | Referência | Um campo de string que contém uma chave para outro registro (uma chave estrangeira). | Empresa do contato |
+
+Os valores Date e DateTime devem estar entre `1000-01-01` e `9999-12-31`.
+O intervalo DateTime inclusivo é de `1000-01-01T00:00:00` até `9999-12-31T23:59:59`, após a conversão para América/Chicago. Os valores de data não são convertidos em fuso horário.
+
+Em gravações diretas do Serviço de Objeto, os valores Date e DateTime em forma de ISO fora desse intervalo são ignorados. As atualizações retêm o valor existente e as criações usam o padrão normal. Outros valores malformados mantêm o manuseio existente. O envio de `null` explícito define somente esse atributo para o SQL `NULL` e não exclui o registro. Para gravações MktSync, valores de DateTime e DateTime fora do intervalo são enviados como `null` explícito.
