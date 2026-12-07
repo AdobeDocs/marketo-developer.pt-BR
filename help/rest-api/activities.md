@@ -21,9 +21,9 @@ role_v2:
 topic_v2:
   - id: a004cc84-67b9-4a33-a3a7-8ec7273ef4dc
     internal-label: Metadata
-source-git-commit: 5620f050ba834be3f6648650b5cc7d781ea394bf
+source-git-commit: 653aace6d3cef4cb20c1e395a52bc85a03d2ee12
 workflow-type: tm+mt
-source-wordcount: '1740'
+source-wordcount: '1738'
 ht-degree: 0%
 ---
 # Atividades
@@ -373,7 +373,7 @@ Cada tipo de atividade personalizado requer um nome de exibição, nome da API, 
 
 - **Nome do Filtro:** Forneça um nome exclusivo e legível no pretérito de terceiros, como &quot;Participou de um Evento&quot;. Os parceiros do LaunchPoint devem incluir o nome da empresa, como &quot;Webinário assistido - Acme Company&quot;.
 
-- **Atributo principal:** selecione o campo mais significativo para o tipo de atividade. Para uma atividade &quot;Evento assistido&quot;, esse campo é o nome do evento. O atributo primário é exibido por padrão como um parâmetro em cada acionador ou filtro do tipo de atividade. Seu valor também aparece no registro de atividades de uma pessoa sem exigir detalhamento na atividade.
+- **Atributo primário:** Select é o campo mais significativo para o tipo de atividade. Para uma atividade &quot;Evento assistido&quot;, esse campo é o nome do evento. O atributo primário é exibido por padrão como um parâmetro em cada acionador ou filtro do tipo de atividade. Seu valor também aparece no registro de atividades de uma pessoa sem exigir detalhamento na atividade.
 
 Um novo tipo de atividade personalizado é criado como rascunho. Aprove o tipo antes de adicionar registros de atividade desse tipo. As atualizações se aplicam à versão de rascunho e devem ser aprovadas antes de aparecerem na versão ao vivo. Depois que um tipo de atividade personalizado é aprovado e está em uso, os campos anteriores não podem ser alterados.
 
@@ -668,7 +668,15 @@ Use objetos personalizados para registros relacionados à pessoa que podem ser a
 
 O membro de entrada é uma matriz de objetos de atividade. É possível enviar no máximo 300 registros de atividade por vez.
 
-Os membros `leadId`, `activityDate`, `activityTypeId`, `primaryAttributeValue` e atributos são obrigatórios. A matriz de atributos deve conter o atributo não primário. Especifique-o com name (nome do campo) ou apiName (nome da API), e o valor para o valor a ser definido.
+Cada atividade de entrada requer os seguintes campos:
+
+* `leadId`
+* `activityDate`
+* `activityTypeId`
+* `primaryAttributeValue`
+* `attributes`
+
+Para definir um atributo secundário, inclua-o na matriz `attributes` com `apiName` (o nome da API do atributo) e `value`. Use `apiName`, não o nome para exibição ou um campo `name`.
 
 ```http
 POST /rest/v1/activities/external.json
