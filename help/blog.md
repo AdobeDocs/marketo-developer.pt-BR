@@ -498,7 +498,7 @@ Primeiro, mostramos como gerar o código de rastreamento do Munchkin no Marketo,
 
 1. Clique em Administração na parte superior direita do aplicativo.
 1. Clique em Munchkin na árvore à esquerda.
-1. Selecione Assíncrono para Tipo de código de rastreamento.
+1. Select Asynchronous para o tipo de código de rastreamento.
 1. Clique em e copie o código de rastreamento do JavaScript para colocar em seu site. **Código YouTube** <https://developers.google.com/youtube/js_api_reference#EventHandlers> <https://developers.google.com/youtube/iframe_api_reference> reprodutor.
 
 `getCurrentTime()` Retorna o tempo decorrido em segundos desde o início da reprodução do vídeo. `player.getDuration()` Retorna a duração em segundos do vídeo em reprodução. Observe que `getDuration()` retornará 0 até que os metadados do vídeo sejam carregados, o que normalmente acontece logo após o início da reprodução do vídeo. Quando um usuário sem cookies acessa uma página com o código de rastreamento do Munchkin, um novo cookie é criado no navegador do usuário e um novo lead anônimo é criado no Marketo. Se o usuário já estiver com cookies e for um cliente potencial existente no Marketo, a visita à página será registrada no log de atividades do usuário no Marketo. **Amostra de código para Usuário de cookie e Evento de rastreamento** Coloque o código de rastreamento nas suas páginas da Web logo antes da marca `</body>`. As landing pages criadas no Marketo contêm automaticamente um código de rastreamento, portanto, não é necessário colocar esse código nelas. Este exemplo de código chamaria a API do Munchkin depois que o script fosse carregado:
@@ -572,7 +572,7 @@ $(function(){
 
 1. Clique em Analytics no menu superior e, em seguida, clique em Novo relatório. Escolha Atividade da página da Web como o tipo de relatório e nomeie o relatório.
 1. Depois de criar um relatório, clique em Smart List. Em seguida, selecione o filtro Página da Web visitada na caixa à direita. Insira a página da Web onde você coloca o código de rastreamento do Munchkin.
-1. Clique em Configurar. Selecione Visitantes anônimos em ISPs e altere a opção para Mostrado.
+1. Clique em Configurar. Visitantes anônimos do Select de ISPs, e altere a opção para Mostrado.
 1. Clique em Relatório. Agora você verá a atividade rastreada na página da Web selecionada.
 1. Clique duas vezes no registro de lead, que mostrará o log de atividades, onde é possível ver a página específica que o usuário anônimo visitou.
 
@@ -626,7 +626,7 @@ Primeiro, mostramos como criar um espaço de trabalho no Marketo por meio da int
 * **Descrição** - uma descrição de texto opcional do espaço de trabalho
 * **Partições de cliente potencial** - quais clientes potenciais estão visíveis nesta partição.
 * **Todas as Partições de Cliente Potencial** - verá todos os clientes potenciais de todas as partições presentes e futuras
-* **Selecionar partições individuais** - somente os clientes em potencial dessas partições (e nenhuma partição futura) estarão visíveis
+* **Partições individuais do Select** - somente os clientes em potencial dessas partições (e nenhuma partição futura) estarão visíveis
 * **Partição de Cliente Potencial Principal** - Os clientes potenciais que visitam suas páginas de aterrissagem são adicionados a esta partição por padrão
 * **Idioma** - o idioma comercial do espaço de trabalho
 
@@ -1218,7 +1218,7 @@ O Google Tag Manager permite adicionar tags ao seu site. Em vez de adicionar man
 
 1. Clique em **Administrador** na parte superior direita do aplicativo.
 1. Clique em **Munchkin** na árvore à esquerda.
-1. Selecione **Assíncrono** para o Tipo de Código de Rastreamento.
+1. Select **Asynchronous** para o Tipo de Código de Rastreamento.
 1. Clique em e copie o código de rastreamento do JavaScript.
 
 **Como adicionar o código de rastreamento do Munchkin ao Gerenciador de tags da Google**
@@ -1226,7 +1226,7 @@ O Google Tag Manager permite adicionar tags ao seu site. Em vez de adicionar man
 1. Faça logon em sua conta do Google Tag Manager e **Adicione uma nova tag.**
 1. Crie uma nova **Marca HTML Personalizada**.
 1. Copie e cole seu código Munchkin no campo **HTML** e clique em **Continuar**.
-1. Selecione **Acionar em Todas as Páginas** e clique em **Criar Marca.** Observação: se você tiver um site de tráfego extremamente alto, poderá excluir seções do seu site usando **Acionar em Algumas Páginas**.
+1. Select **Acionar em Todas as Páginas** e clique em **Criar Marca.** Observação: se você tiver um site de tráfego extremamente alto, poderá excluir seções do seu site usando **Acionar em Algumas Páginas**.
 1. Clique em Salvar e verifique se o código de rastreamento do Munchkin está sendo carregado no site.
 
 Este artigo contém o código usado para implementar integrações personalizadas. Devido à sua natureza personalizada, a equipe de suporte técnico da Marketo não pode solucionar problemas de trabalho personalizado. Não tente implementar a amostra de código a seguir sem experiência técnica adequada ou acesso a um desenvolvedor experiente.
@@ -1404,7 +1404,7 @@ Publicado em _1970-01-01_ por _Murta_
 
 Suponhamos que você deseje adicionar um script de rastreamento de terceiros, como o Google Analytics, à sua página de aterrissagem do Marketo. Isso é possível por meio da interface do Marketo. Em geral, você pode adicionar qualquer código personalizado (HTML, CSS, JavaScript) à sua landing page do Marketo seguindo as instruções abaixo.
 
-1. Selecione a página de aterrissagem e clique em Editar rascunho.
+1. Select sua landing page e clique em Editar rascunho.
 1. Arraste no elemento HTML.
 1. Insira o código personalizado e clique em Salvar.
 
@@ -1795,7 +1795,7 @@ Publicado em _2014-11-18_ por _Murta_
 
 Digamos que você queira que uma imagem seja exibida automaticamente ao compartilhar uma landing page do Marketo no Facebook. Talvez você também queira que essa imagem não esteja na landing page do Marketo em si, mas apenas no compartilhamento do Facebook. Você pode fazer isso adicionando uma meta tag de gráfico aberto à sua página de aterrissagem do Marketo. As etapas para fazer isso estão abaixo.
 
-1. Selecione sua landing page. Em seguida, clique em Editar rascunho.
+1. Select sua landing page. Em seguida, clique em Editar rascunho.
 1. Clique em Editar tags de Meta da página.
 1. Adicionar meta de gráfico aberto à seção Tags OG do Facebook. Em seguida, clique em Salvar. Este é o formato: `<meta property="og:image" content="http://example.com/example.jpg"/>`
 
@@ -1829,10 +1829,10 @@ O Trello é um [aplicativo popular de gerenciamento de projetos baseados na Web]
 1. Faça logon no Trello. Navegue até o quadro do Trello que adicionará notificações do Marketo. Clique em Add a List e a nomeie como.
 1. Clique em Mostrar barra lateral. Clique em Configurações de email para painel. Anote o email na caixa &quot;Seu endereço de email para este quadro&quot;. Este e-mail será usado na Etapa Seis. Escolha qual lista adicionar à notificação do Marketo.
 1. Faça logon no Marketo. Clique na nova Campanha inteligente. Insira um nome e clique em Salvar.
-1. Navegue até Smart List. Escolha um acionador para esta campanha inteligente. Neste exemplo, usamos o acionador Preenchimento de formulário. Arraste o acionador Preenchimentos de formulário para o Painel do meio. Selecione o Formulário que deseja acionar essa notificação.
+1. Navegue até Smart List. Escolha um acionador para esta campanha inteligente. Neste exemplo, usamos o acionador Preenchimento de formulário. Arraste o acionador Preenchimentos de formulário para o Painel do meio. Select o formulário que você deseja acionar esta notificação.
 1. Crie um email. Clique em Novo. Clique em Ativo local. Clique em Novo email. Nomeie o email. Em seguida, clique em Criar.
 1. Clique em &quot;Editar rascunho&quot; para o email que você criou na Etapa cinco. Arraste os tokens relevantes que você deseja mostrar no cartão Trello. A linha de assunto do email do Marketo aparece no título do cartão Trello, e o corpo do email do Marketo aparecerá na descrição do cartão Trello. Por exemplo, você pode usar &quot;ALERTA DE CLIENTE POTENCIAL: `{{lead.First Name:default=edit me}}` `{{lead.Last Name:default=edit me}}` se quiser que o nome e o sobrenome do cliente potencial estejam no título do cartão Trello. Em seguida, aprove o email.
-1. Navegue até Campanha inteligente. Clique em Fluxo. Arraste Enviar alerta para o painel do meio. Selecione o email recém-criado. Selecione &quot;Enviar para&quot; como Nenhum. Selecione &quot;Para outros emails&quot; como o email do Trello da Etapa dois.
+1. Navegue até Campanha inteligente. Clique em Fluxo. Arraste Enviar alerta para o painel do meio. Select o email recém-criado. Select &quot;Send to&quot; como None. &quot;Para outros emails&quot; do Select como o email do Trello da etapa dois.
 1. Clique em Agendar no menu superior. Clique em Ativar. Clique em Confirmar.
 1. Teste a integração. Um cartão com o nome e sobrenome do lead no título será exibido no quadro do Trello. Consulte a [documentação do Trello](https://support.atlassian.com/trello/) para obter mais informações.
 
@@ -1845,7 +1845,7 @@ Suponhamos que você queira obter leads da API do Marketo que correspondam a det
 1. Crie um novo campo personalizado chamado customLeadStatus** Faça logon no Marketo e vá para o painel Admin. Clique em Gerenciamento de campo. Clique em &quot;Novo campo personalizado&quot;.  Nomeie o campo. Em seguida, clique em Criar.
 1. Crie uma campanha inteligente com uma lista inteligente que procure por clientes potenciais que não foram atualizados em 30 dias.** Clique em Nova campanha inteligente. Dê um nome à nova campanha inteligente. Arrastar sem pontuação foi alterado do painel direito para o painel do meio.
 1. Adicione uma etapa de fluxo à campanha inteligente da Etapa 3 para atualizar o campo customLeadStatus com um novo valor.** Arraste Change Data Value do painel direito para o painel do meio.
-1. Atualize o Smart Campaign para permitir que os clientes em potencial sejam executados várias vezes.** Clique em Agendamento. Em seguida, clique em Editar.  Selecione sempre. Em seguida, clique em Salvar. A campanha começará a funcionar.
+1. Atualize o Smart Campaign para permitir que os clientes em potencial sejam executados várias vezes.** Clique em Agendamento. Em seguida, clique em Editar.  Select sempre. Em seguida, clique em Salvar. A campanha começará a funcionar.
 1. Consulte a [Obter Vários Clientes Potenciais por API REST de Tipo de Filtro](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadsByFilterUsingGET). Fornecendo os parâmetros filterType=customLeadStatus &amp; filterValue=needsEnrichment.**
 
 Este é um exemplo de solicitação que retorna esses dados.
@@ -3022,7 +3022,7 @@ Publicado em _2015-02-06_ por _João_
 Em uma publicação anterior no blog, descrevi como segmentar leads no Marketo com base em se eles iniciaram ou concluíram um vídeo específico do YouTube. Nesta publicação do blog, abordamos como obter a implementação dessa publicação e usá-la em uma página de aterrissagem do Marketo.
 
 1. Navegue até o Programa no Marketo em que deseja criar a nova landing page. Clique em Novo ativo local e em Página de aterrissagem.
-1. Nomeie a landing page. Atribuir um URL de página. Selecione um modelo. Em seguida, clique em Criar.
+1. Nomeie a landing page. Atribuir um URL de página. Select um modelo. Em seguida, clique em Criar.
 1. Depois que a landing page for criada, clique em Editar rascunho.
 1. No painel direito, arraste o botão HTML até a tela principal à esquerda.
 1. Na caixa Editor HTML personalizado que aparece. Em seguida, clique em Salvar.
@@ -3086,7 +3086,7 @@ Publicado em _2015-02-20_ por _Murta_
 
 Muitos profissionais de marketing estão interessados em inserir um formulário do Marketo em uma campanha do Marketo Real-Time Personalization (RTP). Seja um tipo de campanha de Diálogo, Na Zona ou Widget RTP, você pode copiar seu código do Form HTML e colá-lo no editor de campanha do RTP. Eu vi estes exemplos disto sendo usado: - Fazer com que os visitantes se inscrevam no seu boletim informativo depois de um segundo ou terceiro clique no seu site - Formulário de inscrição rápido e eficaz para webinários - Baixar um estudo de caso fechado - Oferecer leads que cancelaram a inscrição no passado para se reinscrever Preencha um formulário na campanha e receba o agradecimento ou conteúdo solicitado, resultando em menos um clique para atingir suas metas. Aqui vai a explicação de como fazer isso e incorporar um Marketo Form 2.0 em uma campanha Marketo RTP. Veja um ótimo exemplo abaixo do eMarketer, os usuários da RTP que deram um passo além e decidiram exibir uma mensagem de agradecimento na campanha da RTP, em vez de direcionar os visitantes para uma página de agradecimento. O código para essa opção também está abaixo. Aproveite e estou feliz por saber da sua experiência com ele!
 
-1. Clique com o botão direito do mouse em um formulário aprovado. Selecione o **Código incorporado.**
+1. Clique com o botão direito do mouse em um formulário aprovado. Código Select **Incorporado.**
 1. Copie o **Código.**
 1. No Marketo RTP, vá para **Campanhas**.
 1. Clique em **CRIAR NOVA CAMPANHA**.
@@ -3817,20 +3817,20 @@ Vários de nossos clientes fornecem soluções de aplicativo Web para seus usuá
 * Tipos de assinatura diferentes (treinamento de venda adicional, venda cruzada ou webinário)
 * Novos recursos relevantes para a atividade do usuário
 
-**Exemplo de caso de uso** A equipe de sucesso do cliente da Marketo usa o Personalization no aplicativo para se comunicar com tipos de assinatura específicos (Spark, Standard, Select ou Enterprise) com conteúdo personalizado, certificando-se de que esteja vendo campanhas progressivas e incentivando usuários no aplicativo com base em seu envolvimento. Vamos ver como isso pode ser feito para um usuário com um tipo de assinatura Enterprise. **Pré-requisito** Entenda a [API de Contexto de Usuário RTP](/help/javascript-api/web-personalization.md). **Habilite a Solicitação da API de Contexto de Usuário** do Suporte da Marketo para habilitar a API de Contexto de Usuário para sua conta RTP. **Definir a Variável Personalizada** Há 5 slots de variáveis personalizadas disponíveis no RTP para os quais enviar dados. Neste exemplo, enviaremos uma assinatura de usuário do tipo Enterprise para a Variável personalizada 1.
+**Exemplo de caso de uso** A equipe de Sucesso do cliente da Marketo usa o Personalization no aplicativo para se comunicar com tipos de assinatura específicos (Spark, Standard, Select ou Enterprise) com conteúdo personalizado, certificando-se de que esteja vendo campanhas progressivas e promovendo usuários no aplicativo com base em seu envolvimento. Vamos ver como isso pode ser feito para um usuário com um tipo de assinatura Enterprise. **Pré-requisito** Entenda a [API de Contexto de Usuário RTP](/help/javascript-api/web-personalization.md). **Habilite a Solicitação da API de Contexto de Usuário** do Suporte da Marketo para habilitar a API de Contexto de Usuário para sua conta RTP. **Definir a Variável Personalizada** Há 5 slots de variáveis personalizadas disponíveis no RTP para os quais enviar dados. Neste exemplo, enviaremos uma assinatura de usuário do tipo Enterprise para a Variável personalizada 1.
 
 `rtp('set', 'customVar1', 'Enterprise');`
 
 **Criar um Novo Segmento RTP** Vá para **Segmentos**, clique em **CRIAR NOVO**.
 
 1. Arraste o filtro **API de Contexto de Usuário** para o construtor de segmentos.
-1. Selecione a **Variável Personalizada 1** (Tipo de Assinatura) cujo **valor** é **Empresa**.
+1. Select a **Variável Personalizada 1** (Tipo de Assinatura) cujo **valor** é **Empresa**.
 
 **Mostrar campanha com base no histórico de visitas anterior** Para mostrar ao visitante outra campanha se ele já clicou em uma campanha em uma visita anterior.
 
 1. Na **API de Contexto de Usuário**, clique em **(+)** para adicionar outro atributo da API de Contexto de Usuário
 1. Adicionar o operador **(AND ou OR).**
-1. Selecionar **Campanhas - Clicadas.** Defina a **ID da campanha** com a ID da campanha. (Consulte a nota abaixo sobre como encontrar a ID da campanha.)
+1. **Campanhas do Select - Clicadas.** Defina a **ID da campanha** com a ID da campanha. (Consulte a nota abaixo sobre como encontrar a ID da campanha.)
 1. Clique em **SALVAR E DEFINIR A CAMPANHA** para criar o criativo da campanha.
 
 Em geral, esse segmento corresponderá se um visitante estiver associado à variável personalizada (tipo de assinatura) igual a Enterprise e se clicou na campanha (ID: 5390) em uma visita anterior. A próxima etapa é definir uma campanha personalizada para esse segmento. A captura de tela abaixo mostra uma campanha de diálogo RTP (canto inferior esquerdo) que aparece na página Meu Marketo promovendo um webinário para usuários corporativos.  **OBSERVAÇÃO:** **Localizando a ID da Campanha** Vá para **Campanhas**, passe o mouse sobre o **Nome da Campanha** para localizar a ID da Campanha.
@@ -5578,7 +5578,7 @@ O DataDirect vem criando esse estilo de conectividade com fontes de dados SaaS d
 
 1. Registrar-se para obter um logon na nuvem do DataDirect
 1. Clique no botão &quot;Fontes de dados&quot; e depois no botão &quot;+Novo Source de dados&quot;
-1. Selecione &quot;Marketo&quot; e insira as informações de conexão. Você pode verificar com o administrador do Marketo ou fazer logon para encontrar informações de conexão para a integração com o SOAP.
+1. Select &quot;Marketo&quot; e insira as informações de conexão. Você pode verificar com o administrador do Marketo ou fazer logon para encontrar informações de conexão para a integração com o SOAP.
 1. Clique no botão &quot;Testar conexão&quot;. Observe que há uma guia OData para produzir OData do Marketo e discutiremos isso em uma publicação futura do blog.
 1. Clique em &quot;Teste de SQL&quot; se desejar inspecionar o esquema do Marketo exposto ou emitir consultas SQL básicas na interface do usuário.
 1. Clique em &quot;Downloads&quot; à esquerda e selecione o driver DataDirect Cloud ODBC ou JDBC para o aplicativo e a plataforma a serem instalados.
@@ -6898,7 +6898,7 @@ Publicado em _2014-04-03_ por _Murta_
 
 Imagine que você queira rastrear os usuários que visitam uma publicação específica no blog de sua empresa. Digamos que, do número total de usuários que visitam uma publicação, você só deseje rastrear os usuários que sinalizam interesse gastando pelo menos 5 segundos e rolando pela página. Para usuários anônimos, você gostaria de criar um novo lead no Marketo com este evento e, para usuários conhecidos, gostaria de atualizar sua atividade de lead com este evento. Você pode fazer isso usando o [código de rastreamento do Munchkin](/help/javascript-api/lead-tracking.md) em seu site. Quando um usuário sem cookies acessa uma página com o código de rastreamento do Munchkin, um novo cookie é criado no navegador do usuário e um novo lead anônimo é criado no Marketo. Se o usuário já estiver com cookies e for um cliente potencial existente no Marketo, a visita à página será registrada no log de atividades do usuário no Marketo. Mostramos primeiro como gerar o código de rastreamento do Munchkin no Marketo, segundo como modificar seu código de amostra do Munchkin para acionar somente se determinadas condições forem atendidas e terceiro como verificar se uma visita de página de um usuário anônimo foi registrada no Marketo.
 
-**Como gerar o código de rastreamento do Munchkin** O código de rastreamento do Munchkin permite rastrear visitas ao seu site. Há três tipos de código Munchkin descritos abaixo, mas neste exemplo usamos o código de rastreamento assíncrono do Munchkin. A) Simples: tem menos linhas de código, mas não otimiza o tempo de carregamento da página da Web. Este código carrega a biblioteca jQuery sempre que uma página da Web é carregada. B) Assíncrono: reduz o tempo de carregamento da página da Web. Esse código verifica se a biblioteca jQuery já existe, carrega se estiver ausente e a usa para executar o código de rastreamento depois que o restante da página da Web for carregada. C) Asynchronous jQuery: reduz o tempo de carregamento da página da Web e melhora o desempenho do sistema. Esse código pressupõe que você já tenha o jQuery e não verifica se deve carregá-lo. 1. Clique em Administrador na parte superior direita do aplicativo.  1. Clique em Munchkin na árvore à esquerda.  1. Selecione Assíncrono para Tipo de código de rastreamento. 1. Clique em e copie o código de rastreamento do JavaScript para colocar em seu site.
+**Como gerar o código de rastreamento do Munchkin** O código de rastreamento do Munchkin permite rastrear visitas ao seu site. Há três tipos de código Munchkin descritos abaixo, mas neste exemplo usamos o código de rastreamento assíncrono do Munchkin. A) Simples: tem menos linhas de código, mas não otimiza o tempo de carregamento da página da Web. Este código carrega a biblioteca jQuery sempre que uma página da Web é carregada. B) Assíncrono: reduz o tempo de carregamento da página da Web. Esse código verifica se a biblioteca jQuery já existe, carrega se estiver ausente e a usa para executar o código de rastreamento depois que o restante da página da Web for carregada. C) Asynchronous jQuery: reduz o tempo de carregamento da página da Web e melhora o desempenho do sistema. Esse código pressupõe que você já tenha o jQuery e não verifica se deve carregá-lo. 1. Clique em Administrador na parte superior direita do aplicativo.  1. Clique em Munchkin na árvore à esquerda.  1. Select Asynchronous para o tipo de código de rastreamento. 1. Clique em e copie o código de rastreamento do JavaScript para colocar em seu site.
 **Amostra de código para Usuário de cookie e Evento de rastreamento** Coloque o código de rastreamento nas suas páginas da Web logo antes da marca `</body>`. As landing pages criadas no Marketo contêm automaticamente um código de rastreamento, portanto, não é necessário colocar esse código nelas. Este exemplo de código chamaria a API do Munchkin depois que o script fosse carregado:
 
 ```javascript
@@ -6970,7 +6970,7 @@ $(function(){
 
 1. Clique em Analytics no menu superior e, em seguida, clique em Novo relatório. Escolha Atividade da página da Web como o tipo de relatório e nomeie o relatório.
 1. Depois de criar um relatório, clique em Smart List. Em seguida, selecione o filtro Página da Web visitada na caixa à direita. Insira a página da Web onde você coloca o código de rastreamento do Munchkin.
-1. Clique em Configurar. Selecione Visitantes anônimos em ISPs e altere a opção para Mostrado.
+1. Clique em Configurar. Visitantes anônimos do Select de ISPs, e altere a opção para Mostrado.
 1. Clique em Relatório. Agora você verá a atividade rastreada na página da Web selecionada.
 1. Clique duas vezes no registro de lead, que mostrará o log de atividades, onde é possível ver a página específica que o usuário anônimo visitou.
 
@@ -7261,7 +7261,7 @@ Depois que um serviço personalizado do Marketo é criado, a ID do cliente e a s
 * Nome: Acionador de teste
 * Chave: test_trigger
 * Descrição: O acionador de teste do aplicativo Marketo
-* Importante? Não marcado
+* Importante? Não verificado
 * Ocultar? Marcado(s)
 
 Campos de acionamento
@@ -7489,8 +7489,8 @@ Para fins de teste, vamos criar uma campanha que aciona nosso Webhook sempre que
 * Escolha o aplicativo Google Sheets
 * Marque a opção &#39;Criar linha da planilha&#39;
 * Conectar à sua conta do Google Sheets
-* Selecione sua planilha do Google Sheets
-* Selecione a Planilha
+* Select sua planilha do Google Sheets
+* Select a planilha
 * Mapeie todos os campos entre o aplicativo acionador &quot;Webhooks by Zapier&quot; e as planilhas do Google.
 
 * Testar o aplicativo Google Sheets
@@ -7505,7 +7505,7 @@ No Painel Zapier, clique no botão &quot;Criar um novo Zap&quot;.
 * Escolha o aplicativo acionador &quot;Google Sheets&quot;
 * Marque a opção &quot;Linha da planilha atualizada&quot; que é acionada quando uma nova linha é adicionada ou modificada em uma planilha
 * Conectar-se à sua conta do Google
-* Selecione a Planilha que deseja acionar (deve ser a mesma usada no Zap anterior) e a Planilha
+* Select a planilha que você deseja acionar (deve ser a mesma usada no Zap anterior) e a planilha
 * Definir coluna de acionador como &#39;any_column&#39;
 * Testar o aplicativo Google Sheets
 
@@ -7725,7 +7725,7 @@ O mecanismo de Autenticação completa está documentado [aqui](/help/rest-api/a
 
 #### Criar consulta
 
-Crie uma nova consulta clicando no ícone &quot;Nova consulta&quot; na seção &quot;Get&amp;Transform&quot; do menu &quot;Dados&quot;. Selecione uma consulta em branco para começar e dê a ela um nome como &quot;MktoAccessToken&quot;. Inicie o Editor Avançado no Editor de Consulta, para que você possa criar scripts manualmente de algumas fórmulas do Power Query. Insira o seguinte código no editor avançado:
+Crie uma nova consulta clicando no ícone &quot;Nova consulta&quot; na seção &quot;Get&amp;Transform&quot; do menu &quot;Dados&quot;. Select uma consulta em branco para começar e dar a ela um nome como &quot;MktoAccessToken&quot;. Inicie o Editor Avançado no Editor de Consulta, para que você possa criar scripts manualmente de algumas fórmulas do Power Query. Insira o seguinte código no editor avançado:
 
 ```
 let
@@ -7845,7 +7845,7 @@ Precisamos moldar os dados para ter todos esses registros em uma única lista si
 * Usar mais código
 * Aproveitar a interface do usuário do Power Query
 
-Clique com o botão direito na grade de saída e escolha &#39;Para Tabela&#39; no menu contextual para convertê-la em uma tabela de listas.  Na janela pop-up &quot;Para tabela&quot;, deixe os valores padrão nas 2 listas de seleção.  Agora, expanda a tabela de listas resultante. Agora temos todos os registros em uma única lista. Os registros codificados no formato Json contêm os campos e seus valores associados. Expanda novamente. Selecione na janela pop-up todos os campos que deseja manter, desmarque a caixa de seleção &#39;Usar nome de coluna original como prefixo&#39;.  Et voila! Todos os registros são exibidos perfeitamente em nossa tabela. Se reabrirmos o editor avançado, poderemos ver que três linhas de código foram adicionadas para moldar nossos dados:
+Clique com o botão direito na grade de saída e escolha &#39;Para Tabela&#39; no menu contextual para convertê-la em uma tabela de listas.  Na janela pop-up &quot;Para tabela&quot;, deixe os valores padrão nas 2 listas de seleção.  Agora, expanda a tabela de listas resultante. Agora temos todos os registros em uma única lista. Os registros codificados no formato Json contêm os campos e seus valores associados. Expanda novamente. Select na janela pop-up de todos os campos que deseja manter, desmarque a caixa de seleção &#39;Usar nome de coluna original como prefixo&#39;.  Et voila! Todos os registros são exibidos perfeitamente em nossa tabela. Se reabrirmos o editor avançado, poderemos ver que três linhas de código foram adicionadas para moldar nossos dados:
 
 ```
 # "Converted to Table" = Table.FromList(GeneratedList, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
@@ -8029,7 +8029,7 @@ Vamos fazer as mesmas operações de modelagem que fizemos para os clientes pote
 * Expanda a tabela de listas resultante,
 * Expanda mais uma vez, selecionando na janela pop-up todos os campos que deseja manter (desmarque a caixa de seleção &#39;Usar nome de coluna original como prefixo&#39;).
 
-Você pode ver as colunas com seus valores, exceto a coluna &#39;atributos&#39; que ainda contém uma lista de atributos específicos associados aos momentos interessantes. Vamos expandir esses atributos. Agora, a lista se expandiu em registros, expandimos novamente, selecionando os campos que queremos (nome e valor de cada atributo) e desmarcamos a caixa de seleção &quot;usar nome de coluna original como prefixo&quot;.  Como resultado, todos os nossos dados são visíveis, incluindo atributos, mas cada atividade de momento interessante é distribuída por 3 linhas. Isso será difícil de usar para nossa análise.  Idealmente, queremos apenas uma linha por atividade, com todos os atributos exibidos como colunas extras. Podemos fazer isso facilmente girando os 3 atributos de nossa tabela. Selecione as 2 colunas &#39;Nome&#39; e &#39;Valor&#39; nos atributos da atividade e clique em &#39;Coluna dinâmica&#39; no menu &#39;Transformar&#39;. Solicite as opções de avanços na janela pop-up e selecione &#39;Coluna de valores&#39; = valor e a função de valor &#39;Não agregar&#39;.  Clique em &#39;OK&#39; e você precisará gerar uma única linha de dados por atividade.  As seguintes linhas de código de &quot;modelagem de dados&quot; devem ter sido anexadas automaticamente ao script do query:
+Você pode ver as colunas com seus valores, exceto a coluna &#39;atributos&#39; que ainda contém uma lista de atributos específicos associados aos momentos interessantes. Vamos expandir esses atributos. Agora, a lista se expandiu em registros, expandimos novamente, selecionando os campos que queremos (nome e valor de cada atributo) e desmarcamos a caixa de seleção &quot;usar nome de coluna original como prefixo&quot;.  Como resultado, todos os nossos dados são visíveis, incluindo atributos, mas cada atividade de momento interessante é distribuída por 3 linhas. Isso será difícil de usar para nossa análise.  Idealmente, queremos apenas uma linha por atividade, com todos os atributos exibidos como colunas extras. Podemos fazer isso facilmente girando os 3 atributos de nossa tabela. Select as 2 colunas &#39;Nome&#39; e &#39;Valor&#39; dos atributos da atividade e clique em &#39;Coluna dinâmica&#39; no menu &#39;Transformar&#39;. Solicite as opções de avanços na janela pop-up e selecione &#39;Coluna de valores&#39; = valor e a função de valor &#39;Não agregar&#39;.  Clique em &#39;OK&#39; e você precisará gerar uma única linha de dados por atividade.  As seguintes linhas de código de &quot;modelagem de dados&quot; devem ter sido anexadas automaticamente ao script do query:
 
 ```
   #"Converted to Table" = Table.FromList(result, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
@@ -8140,11 +8140,11 @@ Abra o Power Pivot clicando no botão &#39;Gerenciar&#39; no menu do Power Pivot
 
 ### Expressões de análise de dados (DAX)
 
-Precisamos enriquecer ou reformatar os dados para alguns relatórios. Vamos usar as Expressões de Análise de Dados Power Pivot (DAX) para definir alguns cálculos personalizados como colunas calculadas e medidas (também conhecidos como campos calculados). Consulte o link &#39;DAX no Power Pivot&#39; na seção Referências para saber mais sobre DAX. Verifique se a Área de Cálculo é exibida na janela do Power Pivot; caso contrário, habilite-a no menu Inicial do Power Pivot.  Selecione a guia **MktoLeads** e adicione a medida **Contagem de Clientes Potenciais** em qualquer lugar na Área de Cálculo de Clientes Potenciais: **Contagem de Clientes Potenciais:=**&#x200B;**DISTINCTCOUNT**&#x200B;**([id])**. Essa medida está contando os leads distintos disponíveis na lista, com base em sua id. Também teria em conta os eventuais filtros em vigor no contexto de um relatório. Essa medida não é realmente necessária, pois os relatórios são capazes de resumir o número de leads, mas fizemos isso para ter uma contagem de leads com um nome mais agradável do que &quot;soma de MktoLeads&quot;. Também é um exemplo simples que permite imaginar facilmente algumas medidas mais complexas fazendo médias, mínimo, máximo para um tipo específico de entrada de dados (por exemplo, todos os leads com uma pontuação maior que 50, pontuação média etc.).  Agora vamos selecionar a guia **MktoWebActivities** e criar três colunas calculadas. Insira as seguintes colunas calculadas rolando até a extremidade direita da tabela e clicando na coluna &#39;Adicionar coluna&#39;. **Atividade:** obtenha o rótulo de Atividade amigável pesquisando a Id de Atividade na tabela MktoActivtyTypes. **\=**&#x200B;**LOOKUPVALUE**&#x200B;**(MktoActivityTypes[name],MktoActivityTypes[id],[activityTypeId])** **Year-Month:** reformate a Data da atividade com um padrão &#39;AAAAmm&#39; mais adequado para alguns relatórios. **\=**&#x200B;**LEFT**&#x200B;**([activityDate],4)&amp;**&#x200B;**MID**&#x200B;**([activityDate],6,2)** **Data:** A Data da Atividade é apenas uma Cadeia de Caracteres de nossa consulta original, transforme-a em uma data apropriada. **\=**&#x200B;**DATE**&#x200B;**(**&#x200B;**LEFT**&#x200B;**([activityDate],4),**&#x200B;**MID**&#x200B;**([activityDate],6,2),**&#x200B;**MID**&#x200B;**([activityDate],9,2))** Agora vamos criar as três mesmas medidas para a guia **MktoEmailActivities** e 2 medidas adicionais: **Campanha:** obtenha o nome de campanha amigável pesquisando a ID da campanha na tabela MktoCampaigns. **\=**&#x200B;**LOOKUPVALUE**&#x200B;**(MktoCampaigns[name],MktoCampaigns[id],[campaignId])** **Programa:** Obtenha o nome amigável do Programa procurando a Id da Campanha na tabela MktoCampaigns. A tabela MktoPrograms pode fornecer mais detalhes sobre o Programa, como pasta, espaço de trabalho, etc. **\=**&#x200B;**LOOKUPVALUE**&#x200B;**(MktoCampaigns[programName],MktoCampaigns[id],[campaignId])**
+Precisamos enriquecer ou reformatar os dados para alguns relatórios. Vamos usar as Expressões de Análise de Dados Power Pivot (DAX) para definir alguns cálculos personalizados como colunas calculadas e medidas (também conhecidos como campos calculados). Consulte o link &#39;DAX no Power Pivot&#39; na seção Referências para saber mais sobre DAX. Verifique se a Área de Cálculo é exibida na janela do Power Pivot; caso contrário, habilite-a no menu Inicial do Power Pivot.  Select a guia **MktoLeads** e adicione a medida **Contagem de Clientes Potenciais** em qualquer lugar na Área de Cálculo de Clientes Potenciais: **Contagem de Clientes Potenciais:=**&#x200B;**DISTINCTCOUNT**&#x200B;**([id])**. Essa medida está contando os leads distintos disponíveis na lista, com base em sua id. Também teria em conta os eventuais filtros em vigor no contexto de um relatório. Essa medida não é realmente necessária, pois os relatórios são capazes de resumir o número de leads, mas fizemos isso para ter uma contagem de leads com um nome mais agradável do que &quot;soma de MktoLeads&quot;. Também é um exemplo simples que permite imaginar facilmente algumas medidas mais complexas fazendo médias, mínimo, máximo para um tipo específico de entrada de dados (por exemplo, todos os leads com uma pontuação maior que 50, pontuação média etc.).  Agora vamos selecionar a guia **MktoWebActivities** e criar três colunas calculadas. Insira as seguintes colunas calculadas rolando até a extremidade direita da tabela e clicando na coluna &#39;Adicionar coluna&#39;. **Atividade:** obtenha o rótulo de Atividade amigável pesquisando a Id de Atividade na tabela MktoActivtyTypes. **\=**&#x200B;**LOOKUPVALUE**&#x200B;**(MktoActivityTypes[name],MktoActivityTypes[id],[activityTypeId])** **Year-Month:** reformate a Data da atividade com um padrão &#39;AAAAmm&#39; mais adequado para alguns relatórios. **\=**&#x200B;**LEFT**&#x200B;**([activityDate],4)&amp;**&#x200B;**MID**&#x200B;**([activityDate],6,2)** **Data:** A Data da Atividade é apenas uma Cadeia de Caracteres de nossa consulta original, transforme-a em uma data apropriada. **\=**&#x200B;**DATE**&#x200B;**(**&#x200B;**LEFT**&#x200B;**([activityDate],4),**&#x200B;**MID**&#x200B;**([activityDate],6,2),**&#x200B;**MID**&#x200B;**([activityDate],9,2))** Agora vamos criar as três mesmas medidas para a guia **MktoEmailActivities** e 2 medidas adicionais: **Campanha:** obtenha o nome de campanha amigável pesquisando a ID da campanha na tabela MktoCampaigns. **\=**&#x200B;**LOOKUPVALUE**&#x200B;**(MktoCampaigns[name],MktoCampaigns[id],[campaignId])** **Programa:** Obtenha o nome amigável do Programa procurando a Id da Campanha na tabela MktoCampaigns. A tabela MktoPrograms pode fornecer mais detalhes sobre o Programa, como pasta, espaço de trabalho, etc. **\=**&#x200B;**LOOKUPVALUE**&#x200B;**(MktoCampaigns[programName],MktoCampaigns[id],[campaignId])**
 
 ### Entidade-Relações
 
-Vimos anteriormente uma maneira de pesquisar informações de outra tabela no modelo para completar algumas informações ausentes. O Power Pivot oferece uma opção mais eficiente para definir as relações entre algumas tabelas do modelo de dados, permitindo aproveitar essas relações diretamente dos relatórios. Vamos definir as relações principais para nossos relatórios. Selecione a Exibição de Diagrama na janela do Power Pivot. Rastreie as seguintes relações no diagrama do modelo de dados:
+Vimos anteriormente uma maneira de pesquisar informações de outra tabela no modelo para completar algumas informações ausentes. O Power Pivot oferece uma opção mais eficiente para definir as relações entre algumas tabelas do modelo de dados, permitindo aproveitar essas relações diretamente dos relatórios. Vamos definir as relações principais para nossos relatórios. Select o Modo de Exibição Diagrama na janela do Power Pivot. Rastreie as seguintes relações no diagrama do modelo de dados:
 
 * **MktoInterestedMomentActivities:leadId →** **MktoLeads:id**
 * **MktoScoringActivities:leadId →** **MktoLeads:id**
@@ -8162,13 +8162,13 @@ Você pode criar um nome personalizado selecionando &quot;Configurações de cam
 
 ### Mapa de clientes potenciais com Power View
 
-O segundo relatório exibe seus clientes em potencial e contatos por localização geográfica em um mapa mundial e por setor. Precisamos do Power View para este relatório. Siga o link de referência abaixo para ativar o menu no Excel. Ou você pode apenas digitar &#39;power view&#39; na caixa de pesquisa do Excel. Selecione &#39;Inserir um Relatório do Power View&#39;.  No relatório em branco do Power View, selecione a tabela **MktoLeads** no painel direito e arraste e solte o campo de localização do lead (por exemplo, **inferredCity**). Agora o menu &#39;Design&#39; aparece no menu principal.
+O segundo relatório exibe seus clientes em potencial e contatos por localização geográfica em um mapa mundial e por setor. Precisamos do Power View para este relatório. Siga o link de referência abaixo para ativar o menu no Excel. Ou você pode apenas digitar &#39;power view&#39; na caixa de pesquisa do Excel. Select &#39;Inserir um Relatório do Power View&#39;.  No relatório em branco do Power View, selecione a tabela **MktoLeads** no painel direito e arraste e solte o campo de localização do lead (por exemplo, **inferredCity**). Agora o menu &#39;Design&#39; aparece no menu principal.
 
 Alterne para a visualização de Mapa selecionando &#39;Mapa&#39; no menu &#39;Design&#39; do Power View. Arraste e solte os campos da tabela **MktoLeads**, como a figura abaixo: **MktoLeads.industry →** **Color** **MktoLeads.inferredCity →** **Locations** **MktoLeads.Leads Count →** **Size** (use a medida DAX que implementamos em **MktoLeads** anteriormente) e seus Leads o mapa está pronto! Basta ajustar o tamanho do mapa, personalizar o título e as legendas. O Power View permite criar painéis avançados com vários gráficos em uma única planilha. Confira o tutorial referenciado abaixo &#39;[Criar relatórios incríveis do Power View](https://support.microsoft.com/en-us/article/Tutorial-Create-Amazing-Power-View-Reports-Part-1-e2842c8f-585f-4a07-bcbd-5bf8ff2243a7)&#39; para ver como proceder com mais componentes do painel com o Power View.
 
 ### Atividades da Web animadas em um mapa 3D
 
-Esse terceiro relatório exibe suas atividades principais na Web, por setor, em um mapa de mundo 3D. Precisamos de um mapa 3D para este relatório. Basta digitar &quot;3D&quot; na caixa de pesquisa do Excel e selecionar &quot;Mapa 3D&quot;. Crie um novo tour pela janela pop-up.  Selecione o Gráfico de bolhas no painel direito. Arraste e solte os campos das tabelas **MktoLeads** e **MktoWebActivities**, como a figura abaixo: **MktoLeads.industry →** **Category** **MktoLeads.inferredCity →** **Location** **MktoWebActivities.Activity →** **Time** (use a coluna calculada DAX que implementamos **MktoWebActivities** anterior. O campo de id também pode ser usado para atividades de contagem.) **MktoWebActivities.Date →** **Time** (este valor usa a coluna calculada DAX que implementamos em **MktoWebActivities** anteriormente) **MktoWebActivities.Activity** também pode ser usado como filtro para filtrar os diferentes tipos de atividades da Web.
+Esse terceiro relatório exibe suas atividades principais na Web, por setor, em um mapa de mundo 3D. Precisamos de um mapa 3D para este relatório. Basta digitar &quot;3D&quot; na caixa de pesquisa do Excel e selecionar &quot;Mapa 3D&quot;. Crie um novo tour pela janela pop-up.  Select o Gráfico de bolhas no painel direito. Arraste e solte os campos das tabelas **MktoLeads** e **MktoWebActivities**, como a figura abaixo: **MktoLeads.industry →** **Category** **MktoLeads.inferredCity →** **Location** **MktoWebActivities.Activity →** **Time** (use a coluna calculada DAX que implementamos **MktoWebActivities** anterior. O campo de id também pode ser usado para atividades de contagem.) **MktoWebActivities.Date →** **Time** (este valor usa a coluna calculada DAX que implementamos em **MktoWebActivities** anteriormente) **MktoWebActivities.Activity** também pode ser usado como filtro para filtrar os diferentes tipos de atividades da Web.
 
 Use o botão &quot;Temas&quot; para alterar o esquema de cores do Mapa 3D. Abra as &quot;Opções de cena&quot; para personalizar as animações.
 E terminamos com o Mapa do Mundo 3D, agora podemos nos divertir animando o globo e criando vídeos dele.
@@ -8542,7 +8542,7 @@ No Painel Zapier, clique no botão &quot;Criar um novo Zap&quot;. **Acionador**
 
 **Ação**
 
-* Selecione o conector do Marketo Campaign criado anteriormente
+* Select: o conector do Marketo Campaign criado anteriormente
 * Escolha a única ação disponível: **Iniciar campanha**
 * Conecte-se à sua conta do Marketo, preenchendo os parâmetros de autenticação (ID da conta do Munchkin, ID do cliente, Segredo do cliente)
 * Edite o Template e associe a ID da campanha do acionador ao parâmetro &quot;Launch Campaign&quot; da ID da campanha
@@ -8618,8 +8618,8 @@ Você precisa de uma conta da Google Cloud. Você pode experimentar o GCP gratui
 
    ou na interface da Web do Google Cloud, selecionando o projeto e clicando no menu Armazenamento:
    * Dê um nome exclusivo ao bucket de armazenamento
-   * Selecionar a classe de armazenamento padrão
-   * Selecione a localização regional mais adequada
+   * Select a classe de armazenamento padrão
+   * A Select é a região mais adequada
 
 1. Crie um diretório em seu sistema local para o código do aplicativo.
 1. Crie um arquivo &quot;index.js&quot; neste diretório com o seguinte código JavaScript: o código é realmente simples de entender. Ele analisa os dois parâmetros de entrada do corpo da solicitação HTTP em JSON, faz o processamento e codifica em JSON a resposta HTTP.
@@ -9111,7 +9111,7 @@ A técnica principal usa a [API de Extração de lead em massa](/help/rest-api/b
 
 Estou usando um pequeno &quot;truque&quot; para obter a data mais antiga possível para um lead na instância do público-alvo. Não há um terminal de API dedicado para essa tarefa, portanto precisamos de um pouco de criatividade. O que eu faço é consultar todas as pastas com uma **maxDepth = 1** que nos dará uma lista de todas as pastas de nível superior na instância. Em seguida, eu coleto as datas **createdAt**, analiso-as e encontro a data mais antiga. Esse método funciona porque algumas pastas padrão de nível superior são criadas com a instância e nenhum lead pode ser criado antes disso.
 
-### Selecionar campos obrigatórios
+### Campos obrigatórios do Select
 
 Você precisa decidir quais campos precisa extrair. Encontre os campos disponíveis para sua instância de destino usando o [Descrever ponto de extremidade do lead 2](https://developer.adobe.com/marketo-apis/api/mapi#operation/describeUsingGET_2). A resposta a essa solicitação incluirá uma lista chamada &quot;campos&quot;. Este é um trecho de uma resposta de exemplo:
 
