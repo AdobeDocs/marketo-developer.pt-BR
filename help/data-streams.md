@@ -12,18 +12,16 @@ role_v2:
 topic_v2:
   - id: e1e0219c-f879-479f-8427-888ed2a6e9c2
     internal-label: Insights
-source-git-commit: 3e6d310c5aec1a3435424fb122b71d825db5af0e
+source-git-commit: 1a6d5aff62b04dfa1d720d19babd534d327875e7
 workflow-type: tm+mt
-source-wordcount: 1347
-ht-degree: 4%
-
+source-wordcount: '1506'
+ht-degree: 3%
 ---
-
 # Fluxos de dados
 
 >[!NOTE]
 >
->Informações atuais sobre fluxos de dados agora estão disponíveis em [Usando Fluxos de Dados](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams#).
+>Para obter instruções de configuração atuais do Adobe I/O Events, consulte [Usando Fluxos de Dados](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams). A configuração de entrega direta posteriormente nesta página é separada do registro do Adobe I/O Events.
 >
 
 Os fluxos de dados fornecem grandes volumes de dados do Marketo Engage para sistemas externos em tempo quase real. Use dados transmitidos para apoiar decisões oportunas, campanhas direcionadas, processos de marketing externo e auditoria.
@@ -34,7 +32,13 @@ Os fluxos de dados oferecem estes benefícios:
 - Reduza os alertas de limite de API.
 - Fornecer dados sem executar exportações em massa.
 
-Os Fluxos de Dados estão disponíveis para quem comprou um [Pacote da Camada de Desempenho do Marketo Engage](https://nation.marketo.com/t5/product-documents/marketo-engage-performance-tiers/ta-p/328835).
+Para o Adobe I/O Events, os [pré-requisitos de fluxo do Marketo](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams-setting-up-ga-stream) exigem uma assinatura do Marketo Engage habilitada para IMS com um pacote de camada de Desempenho ou Ultimate. Uma conta de Desenvolvedor ou de Administrador do sistema na Adobe Experience Cloud também é necessária. Entre em contato com seu representante da Adobe para confirmar a qualificação e solicitar a ativação.
+
+## Introdução ao Adobe I/O Events
+
+Para se registrar em eventos de atividade de clientes potenciais no Adobe Developer Console, siga [Configurar Fluxo de Dados de Atividade de Clientes Potenciais do Marketo](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-lead-activity-data-stream-setup).
+
+Para conhecer os requisitos do ponto de extremidade, consulte [webhooks do Adobe I/O Events](https://developer.adobe.com/events/docs/guides/). A configuração de entrega direta posteriormente nesta página não é o procedimento de configuração do Adobe I/O Events.
 
 ## Visão Geral do Fluxo de Dados da Atividade de Cliente Potencial
 
@@ -44,10 +48,10 @@ O Fluxo de Dados da Atividade do Cliente Potencial envia grandes volumes de dado
 
 O fluxo pode incluir:
 
-1. Alterações em todos os campos de cliente potencial e clientes potenciais recém-criados.
-1. Todos os tipos de atividades de cliente potencial documentados.
-1. Clientes potenciais excluídos.
-1. Todos os objetos personalizados principais, quando solicitado. Não é possível selecionar objetos personalizados individuais.
+- Alterações em todos os campos de cliente potencial e clientes potenciais recém-criados.
+- Todos os tipos de atividades de cliente potencial documentados.
+- Clientes potenciais excluídos.
+- Todos os objetos personalizados principais, quando solicitado. Não é possível selecionar objetos personalizados individuais.
 
 Casos de uso comuns incluem:
 
@@ -108,7 +112,7 @@ Lista de eventos de auditoria de usuários transmitidos:
 | Modelo de página de destino | aprovar, clonar, criar, excluir, rascunhoCriar, rascunhoDescartar, editar, renomear, cancelar aprovação |
 | Lista inteligente | clonar, criar, excluir, editar, exportar, modificar configuração de lista inteligente, renomear |
 | Pasta de marketing | criar, editar, excluir |
-| Programa de estímulo | clonar, criar, excluir, editar canal, modificar configuração de programa, modificar fluxo de programa, modificar token de programa, renomear |
+| Programa de engajamento | clonar, criar, excluir, editar canal, modificar configuração de programa, modificar fluxo de programa, modificar token de programa, renomear |
 | Segmento | criar, excluir, editar, renomear |
 | Segmentação | aprovar, criar, excluir, rascunhoCriado, rascunhoDescartado, renomear, cancelar aprovação |
 | Campanha inteligente | abortar, ativar, clonar, criar, desativar, excluir, editar, modificar programação de campanha, modificar ação da etapa do fluxo, modificar configuração da smart list, mover, renomear |
@@ -187,9 +191,11 @@ Exemplo de evento de notificação:
 
 As seções a seguir descrevem a configuração necessária para receber dados de cada fluxo. Cada fluxo requer configuração de endpoint e código de integração.
 
-### Fluxo de Dados da Atividade do Cliente Potencial
+### Entrega direta de Fluxo de Dados de Atividade de Cliente Potencial
 
-O Fluxo de Atividades de Cliente Potencial envia eventos de atividade de cliente potencial inscritos com estas características de serviço:
+Esta seção descreve a integração de entrega direta mais antiga, na qual o Adobe configura a entrega para o seu endpoint REST. Para registros do Adobe I/O Events, use [Introdução ao Adobe I/O Events](#get-started-with-adobe-io-events). As características de serviço e as opções de autenticação abaixo descrevem a entrega direta, não a Adobe I/O Events.
+
+A entrega direta envia eventos de atividade de lead subscrito com estas características de serviço:
 
 - Os dados são enviados a cada dois segundos por padrão.
 - Cada assinatura usa lotes de 100 a 500 registros.
@@ -198,7 +204,7 @@ O Fluxo de Atividades de Cliente Potencial envia eventos de atividade de cliente
 
 Para implementar o Fluxo de Dados de Atividade de Lead:
 
-1. Exponha um terminal HTTP que pode receber solicitações POST com um corpo JSON da Internet pública. O fluxo de dados de push da atividade envia solicitações para:
+1. Exponha um terminal HTTP que pode receber solicitações POST com um corpo JSON da Internet pública.
 1. Forneça o seguinte à Adobe:
    1. Marketo Munchkin ID para sua assinatura
    1. O URL do endpoint na etapa 1

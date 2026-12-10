@@ -15,10 +15,10 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 653aace6d3cef4cb20c1e395a52bc85a03d2ee12
+source-git-commit: 741b289cb5f7ee7fb3d3fe73730b56b86cd0d955
 workflow-type: tm+mt
-source-wordcount: '1390'
-ht-degree: 8%
+source-wordcount: '1435'
+ht-degree: 7%
 ---
 # Modelos de email
 
@@ -26,7 +26,19 @@ Os modelos de email definem a estrutura e o layout reutilizável usados ao criar
 
 Consulte a [referência de ponto de extremidade de modelo de email](https://developer.adobe.com/marketo-apis/api/asset#tag/Email-Templates-(New)) para obter o esquema completo da API.
 
-Os modelos de email criados com o novo designer de email podem aparecer nas respostas do ponto de extremidade do modelo de email v1, como [Obter Modelos de Email](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailTemplatesUsingGET) (`GET /rest/asset/v1/emailTemplates.json`). Alguns campos podem ser nulos ou incompletos. Para obter detalhes completos sobre o ativo, use os endpoints neste artigo. Para listar modelos de email, use o [ponto de extremidade de filtro](#filter) (`GET /rest/asset/v2/emailtemplate/filter`).
+Os modelos de email criados com o novo designer de email aparecem nas respostas do ponto de extremidade do modelo de email v1, como [Obter Modelos de Email](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailTemplatesUsingGET) (`GET /rest/asset/v1/emailTemplates.json`). Alguns campos são nulos ou incompletos. Para obter detalhes completos sobre o ativo, use os endpoints neste artigo. Para listar modelos de email, use o [ponto de extremidade de filtro](#filter) (`GET /rest/asset/v2/emailtemplate/filter`).
+
+O ativo `id` (por exemplo, `699d693f27db741b95231274`) identifica modelos de email. Use essa ID no caminho e nos seguintes campos:
+
+* `contentId`
+* `assetId`
+* `assetIds`
+
+A Marketo ID do modelo é retornada em `externalId`.
+
+## Cabeçalhos de solicitação
+
+Para autenticar solicitações, envie um token de acesso no cabeçalho `Authorization`. Consulte [Autenticação](authentication.md) para obter detalhes. As solicitações também exigem o cabeçalho `x-app-type`, definido como `marketo`:
 
 Os modelos de email são identificados pelo ativo `id` (por exemplo, `699d693f27db741b95231274`). Use essa ID no caminho e nos seguintes campos:
 
