@@ -219,4 +219,4 @@ Relate eventos sem correspondência e o corte da resposta; os envios e as respos
 
 Os campos atuais e as contagens de Smart Lists não estabelecem o estado anterior. Use as atividades retidas para o histórico. Os eventos de lista estática não estabelecem o histórico de associação de lista inteligente e os eventos ausentes não provam que uma interação nunca ocorreu.
 
-Para obter informações sobre como os dados são tratados com a IA do [!DNL Marketo] e o servidor MCP [!DNL Marketo Engage], consulte [Informações de Dados](https://experienceleague.adobe.com/pt-br/docs/marketo/using/product-docs/marketo-ai/data-information).
+Para obter informações sobre como os dados são tratados com a IA do [!DNL Marketo] e o servidor MCP [!DNL Marketo Engage], consulte [Informações de Dados](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/marketo-ai/data-information).
